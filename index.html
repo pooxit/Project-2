@@ -3,178 +3,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Proses Pertumbuhan Bunga</title>
+<title>KALKULATOR VIP MABAR</title>
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center;
-    background: linear-gradient(#b8e8ff, #f2fbff 60%, #d9f4c7);
-    font-family: system-ui, Arial, sans-serif; color: #21452d;
-  }
-  .app { width: min(960px, 100%); padding: 18px; text-align: center; }
-  h1 { margin: 4px 0 6px; font-size: clamp(1.45rem, 4vw, 2.2rem); }
-  .sub { margin: 0 0 16px; color: #456b50; }
-  .scene {
-    position: relative; width: 100%; height: min(62vh, 510px); min-height: 330px;
-    overflow: hidden; border: 3px solid #fff; border-radius: 24px;
-    box-shadow: 0 14px 38px #34734b24;
-    background: linear-gradient(#8bd7ff 0%, #dff7ff 68%, #b8e9a0 68%, #b8e9a0 100%);
-  }
-  .sun {
-    position: absolute; width: 68px; height: 68px; top: 28px; right: 9%;
-    border-radius: 50%; background: #ffd84d; box-shadow: 0 0 0 12px #ffdf6940, 0 0 45px #ffdf69;
-    animation: sunPulse 3s ease-in-out infinite;
-  }
-  .cloud { position:absolute; width:90px; height:28px; background:#fff; border-radius:30px; opacity:.85; top:58px; left:8%; animation: drift 12s ease-in-out infinite alternate; }
-  .cloud:before,.cloud:after { content:""; position:absolute; background:#fff; border-radius:50%; }
-  .cloud:before { width:37px;height:37px;left:15px;top:-18px; }
-  .cloud:after { width:28px;height:28px;left:43px;top:-11px; }
-  .cloud.two { top:125px; left:auto; right:26%; transform:scale(.65); animation-delay:-4s; }
-  .ground { position:absolute; bottom:0; left:0; width:100%; height:32%; background:linear-gradient(#9b633a,#75452d); border-top:8px solid #55b85b; }
-  .soil-line { position:absolute; top:68%; left:0; right:0; height:4px; background:#429e45; }
-  .seed {
-    position:absolute; z-index:3; left:50%; top:76%; width:22px;height:15px;
-    background:#8c5428;border-radius:60% 45% 55% 45%; transform:translate(-50%,-50%) rotate(-22deg);
-    box-shadow:inset -4px -2px #673b20;
-  }
-  .plant { position:absolute; left:50%; bottom:31%; width:5px; height:0; transform:translateX(-50%); background:#278b45; border-radius:8px; z-index:4; }
-  .leaf { position:absolute; width:0; height:0; background:#39b95c; border-radius:100% 0 100% 0; z-index:5; }
-  .leaf.left { right:2px; bottom:45%; transform:rotate(18deg); transform-origin:right bottom; }
-  .leaf.right { left:2px; bottom:62%; transform:rotate(75deg) scaleX(-1); transform-origin:left bottom; }
-  .bud { position:absolute; left:50%; bottom:calc(31% + 0px); width:0;height:0; transform:translateX(-50%); z-index:6; }
-  .flower { position:absolute; left:50%; bottom:0; width:0;height:0; transform:translateX(-50%); z-index:7; }
-  .petal { position:absolute; width:0;height:0; left:0; top:0; border-radius:55% 55% 45% 45%; background:linear-gradient(145deg,#ff9ac9,#ed3f8c); transform-origin:50% 100%; }
-  .center { position:absolute; width:0;height:0; left:0;top:0; border-radius:50%; background:#ffce39; transform:translate(-50%,-50%); box-shadow:0 0 0 0 #ffeb8a; }
-  .stage-label {
-    position:absolute; top:14px; left:14px; padding:8px 12px; border-radius:999px;
-    background:#ffffffd9; font-size:.9rem; font-weight:700; box-shadow:0 3px 12px #174b2420;
-  }
-  .caption { min-height:52px; padding:12px 8px 4px; font-weight:600; }
-  .controls { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:8px; }
-  button { border:0; border-radius:999px; padding:11px 20px; font-size:1rem; font-weight:700; cursor:pointer; }
-  #play { background:#258a48; color:#fff; box-shadow:0 5px 0 #176a34; }
-  #restart { background:#fff; color:#287341; border:2px solid #b5dfbd; }
-  button:active { transform:translateY(2px); box-shadow:none; }
-  .timeline { width:min(520px,100%); margin:14px auto 0; height:7px; background:#ffffffb5; border-radius:10px; overflow:hidden; }
-  .progress { height:100%; width:0; background:linear-gradient(90deg,#38a85a,#f3c83e,#ef5897); transition:width .35s; }
-  .grass { position:absolute; bottom:31%; height:20px; width:100%; z-index:2; pointer-events:none; }
-  .grass i { position:absolute; bottom:0; width:4px;height:14px;background:#3d9f48;border-radius:100% 0; transform:rotate(-25deg); }
-  @keyframes drift { to { translate: 55px 0; } }
-  @keyframes sunPulse { 50% { box-shadow:0 0 0 18px #ffdf6930,0 0 55px #ffdf69; } }
-  @media(max-width:480px) {
-    .app{padding:12px}.scene{min-height:350px;height:54vh;border-radius:18px}
-    .sun{width:52px;height:52px}.stage-label{font-size:.78rem}
-  }
+:root{
+  --bg:#070707; --panel:#101010; --panel2:#151515; --line:#292929;
+  --text:#f7f7f7; --muted:#969696; --gold:#d8b45a; --gold2:#f0d487;
+  --blue:#36a3ff; --danger:#ff5d5d; --ok:#53d88a; --warn:#ffd166;
+  --shadow:0 24px 70px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:
+radial-gradient(circle at 80% 0%,rgba(216,180,90,.09),transparent 30%),var(--bg);color:var(--text);min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+.sidebar{width:280px;background:rgba(10,10,10,.96);border-right:1px solid var(--line);padding:25px 18px;display:flex;flex-direction:column;position:fixed;inset:0 auto 0 0;z-index:20;transition:.28s}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 30px}
+.logo{width:40px;height:40px;border:1px solid rgba(216,180,90,.7);display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#17130a,#090909);color:var(--gold);font-weight:900}
+.brand strong{letter-spacing:1.5px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;margin-top:3px}
+.nav{display:grid;gap:9px}
+.nav button{border:1px solid transparent;background:transparent;color:#aaa;text-align:left;padding:14px 15px;border-radius:12px;display:flex;gap:12px;align-items:center;transition:.2s}
+.nav button:hover{color:#fff;background:#151515;border-color:#252525}
+.nav button.active{color:#fff;background:linear-gradient(100deg,rgba(216,180,90,.15),rgba(216,180,90,.04));border-color:rgba(216,180,90,.38)}
+.nav .icon{width:22px;text-align:center;color:var(--gold)}
+.side-foot{margin-top:auto;color:#666;font-size:11px;padding:12px}
+.main{margin-left:280px;width:calc(100% - 280px);padding:28px;transition:.28s}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}
+.eyebrow{font-size:11px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(24px,4vw,38px);margin-top:6px;letter-spacing:-1px}
+.subtitle{color:var(--muted);font-size:14px;margin-top:7px}
+.clock{border:1px solid var(--line);background:#0d0d0d;border-radius:12px;padding:11px 14px;text-align:right;min-width:145px}
+.clock span{display:block;color:var(--muted);font-size:10px}.clock strong{font-size:15px}
+.page{display:none;animation:fade .35s ease}.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+.card{background:linear-gradient(145deg,rgba(19,19,19,.97),rgba(11,11,11,.97));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.card h2{font-size:17px;margin-bottom:5px}.card p{font-size:12px;color:var(--muted);line-height:1.6}
+.form{margin-top:22px;display:grid;gap:16px}
+.field label{font-size:11px;color:#b9b9b9;display:block;margin-bottom:8px}
+.field input{width:100%;background:#090909;border:1px solid #303030;border-radius:10px;color:#fff;padding:12px 13px;outline:none;transition:.2s}
+.field input:focus{border-color:rgba(216,180,90,.7);box-shadow:0 0 0 3px rgba(216,180,90,.07)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.btn{border:1px solid #343434;background:#151515;color:#fff;padding:11px 16px;border-radius:10px;transition:.2s}
+.btn:hover{transform:translateY(-1px);border-color:#555}
+.btn.primary{background:linear-gradient(135deg,#d8b45a,#a98335);color:#080808;border-color:#e4c779;font-weight:800}
+.btn.blue{background:linear-gradient(135deg,#36a3ff,#1266a5);border-color:#54b2ff;font-weight:800}
+.btn.danger{color:#ff9a9a}
+.result{display:grid;gap:12px}
+.hero{padding:20px;border-radius:15px;border:1px solid rgba(216,180,90,.3);background:linear-gradient(145deg,rgba(216,180,90,.11),rgba(255,255,255,.025))}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;letter-spacing:1.2px;border:1px solid #333;border-radius:999px;padding:6px 9px;margin-bottom:15px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.status.active .dot{background:var(--ok);box-shadow:0 0 12px var(--ok)}.status.warning .dot{background:var(--warn)}.status.expired .dot{background:var(--danger)}
+.countdown{font-size:clamp(32px,6vw,55px);font-weight:900;letter-spacing:2px}.count-label{color:var(--muted);font-size:11px;margin-top:3px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{padding:14px;border:1px solid #272727;border-radius:12px;background:#0d0d0d}.stat small{color:#777;font-size:10px}.stat strong{display:block;margin-top:6px;font-size:15px}
+.note{font-size:11px;color:#666;margin-top:15px;line-height:1.6}
+.mobile-toggle{display:none;border:1px solid #333;background:#121212;color:#fff;border-radius:10px;padding:9px 12px}
+.money{font-size:34px;font-weight:900;color:var(--gold2);letter-spacing:-1px}
+.game-big{font-size:52px;font-weight:950;line-height:1;color:#fff}
+.game-big span{font-size:15px;color:var(--muted);font-weight:600}
+.live{display:inline-flex;gap:7px;align-items:center;color:#999;font-size:10px;margin-top:12px}.live i{width:6px;height:6px;background:var(--ok);border-radius:50%;box-shadow:0 0 9px var(--ok)}
+.footer{margin-top:22px;color:#555;font-size:10px;text-align:center}
+@media(max-width:850px){
+ .sidebar{transform:translateX(-100%);box-shadow:20px 0 60px rgba(0,0,0,.6)}
+ .sidebar.open{transform:none}
+ .main{margin-left:0;width:100%;padding:18px}
+ .mobile-toggle{display:block}
+ .topbar{align-items:flex-start}.clock{display:none}
+ .grid{grid-template-columns:1fr}
+ .brand{padding-bottom:20px}
+}
+@media(max-width:520px){
+ .row{grid-template-columns:1fr}.card{padding:17px;border-radius:15px}
+ .topbar{margin-bottom:20px}.subtitle{font-size:12px}
+ .stats{grid-template-columns:1fr 1fr}.game-big{font-size:42px}
+}
 </style>
 </head>
 <body>
-<main class="app">
-  <h1>🌷 Pertumbuhan Bunga</h1>
-  <p class="sub">Dari biji kecil hingga bunga yang mekar</p>
-  <section class="scene" aria-label="Animasi pertumbuhan bunga">
-    <div class="sun"></div><div class="cloud"></div><div class="cloud two"></div>
-    <div class="ground"></div><div class="soil-line"></div>
-    <div class="grass" id="grass"></div>
-    <div class="seed" id="seed"></div>
-    <div class="plant" id="plant">
-      <div class="leaf left" id="leaf1"></div>
-      <div class="leaf right" id="leaf2"></div>
-    </div>
-    <div class="bud" id="bud"></div>
-    <div class="flower" id="flower">
-      <div class="center" id="center"></div>
-    </div>
-    <div class="stage-label" id="stage">Tahap 1 dari 5 · Biji</div>
-  </section>
-  <div class="caption" id="caption">Sebuah biji kecil berada di dalam tanah.</div>
-  <div class="timeline"><div class="progress" id="progress"></div></div>
-  <div class="controls">
-    <button id="play">▶ Mulai Animasi</button>
-    <button id="restart">↻ Ulangi</button>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="logo">V</div>
+    <div><strong>VIP MABAR</strong><small>KALKULATOR PREMIUM</small></div>
   </div>
+  <nav class="nav">
+    <button class="active" data-page="time"><span class="icon">◷</span><span>Kalkulator Waktu VIP</span></button>
+    <button data-page="game"><span class="icon">▣</span><span>Kalkulator Game VIP</span></button>
+  </nav>
+  <div class="side-foot">Perhitungan lokal • WIB<br>Data terakhir disimpan otomatis</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div style="display:flex;gap:12px;align-items:flex-start">
+    <button class="mobile-toggle" id="toggle">☰</button>
+    <div><div class="eyebrow">Dashboard Premium</div><h1 id="pageTitle">Kalkulator Waktu VIP</h1><div class="subtitle" id="pageSub">Hitung masa aktif VIP dan pantau countdown secara real-time.</div></div>
+  </div>
+  <div class="clock"><span>WAKTU SEKARANG</span><strong id="nowClock">--:--:-- WIB</strong></div>
+</header>
+
+<section class="page active" id="timePage">
+<div class="grid">
+  <div class="card">
+    <h2>Pengaturan VIP</h2><p>Masukkan waktu mulai dan durasi VIP untuk menghitung waktu berakhir.</p>
+    <div class="form">
+      <div class="row">
+        <div class="field"><label>TANGGAL MULAI VIP</label><input type="date" id="startDate"></div>
+        <div class="field"><label>JAM MULAI VIP</label><input type="time" id="startTime"></div>
+      </div>
+      <div class="field"><label>DURASI VIP (JAM)</label><input type="number" id="vipHours" min="0.01" step="0.01" placeholder="Contoh: 3"></div>
+      <div class="actions"><button class="btn primary" id="calcTime">Hitung Waktu VIP</button><button class="btn danger" id="resetTime">Reset</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Status VIP</h2><p>Countdown akan terus berjalan tanpa perlu memuat ulang halaman.</p>
+    <div class="result" style="margin-top:20px">
+      <div class="hero">
+        <div class="status active" id="status"><i class="dot"></i><span>AKTIF</span></div>
+        <div class="countdown" id="countdown">--:--:--</div><div class="count-label">WAKTU TERSISA</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>VIP BERAKHIR</small><strong id="endDate">—</strong></div>
+        <div class="stat"><small>JAM BERAKHIR</small><strong id="endTime">—</strong></div>
+        <div class="stat"><small>TOTAL DURASI</small><strong id="totalDuration">—</strong></div>
+        <div class="stat"><small>STATUS</small><strong id="statusText">Belum dihitung</strong></div>
+      </div>
+      <div class="actions"><button class="btn" id="copyTime">Salin Hasil</button></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="gamePage">
+<div class="grid">
+  <div class="card">
+    <h2>Kalkulator Game VIP</h2><p>Gunakan modal atau durasi VIP untuk menghitung jumlah game yang didapat.</p>
+    <div class="form">
+      <div class="field"><label>MODAL VIP (OPSIONAL)</label><input type="number" id="capital" min="0" step="5000" placeholder="Contoh: 30000"></div>
+      <div class="field"><label>DURASI VIP (JAM)</label><input type="number" id="gameHours" min="0" step="0.01" placeholder="Contoh: 3"></div>
+      <div class="actions"><button class="btn primary" id="calcGame">Hitung Game VIP</button><button class="btn danger" id="resetGame">Reset</button></div>
+    </div>
+    <div class="note">Tarif VIP: Rp10.000/jam • Harga 1 game: Rp5.000 • 1 jam VIP = 2 game. Jika hasil pecahan, jumlah game dibulatkan ke bawah.</div>
+  </div>
+  <div class="card">
+    <h2>Hasil Perhitungan</h2><p>Ringkasan biaya, durasi, game, dan sisa saldo.</p>
+    <div class="result" style="margin-top:20px">
+      <div class="hero">
+        <div class="eyebrow">TOTAL GAME</div>
+        <div class="game-big" id="gameResult">0 <span>GAME</span></div>
+        <div class="live"><i></i>Perhitungan aktif</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>TOTAL BIAYA VIP</small><strong id="gameCost">Rp0</strong></div>
+        <div class="stat"><small>TOTAL DURASI</small><strong id="gameDuration">0 jam</strong></div>
+        <div class="stat"><small>BIAYA PER GAME</small><strong>Rp5.000</strong></div>
+        <div class="stat"><small>SISA SALDO</small><strong id="remaining">Rp0</strong></div>
+      </div>
+      <div class="actions"><button class="btn" id="copyGame">Salin Hasil</button></div>
+    </div>
+  </div>
+</div>
+</section>
+<div class="footer">KALKULATOR VIP MABAR • Mode lokal • WIB</div>
 </main>
+</div>
+
 <script>
-  const plant = document.getElementById('plant');
-  const seed = document.getElementById('seed');
-  const leaf1 = document.getElementById('leaf1');
-  const leaf2 = document.getElementById('leaf2');
-  const bud = document.getElementById('bud');
-  const flower = document.getElementById('flower');
-  const center = document.getElementById('center');
-  const stage = document.getElementById('stage');
-  const caption = document.getElementById('caption');
-  const progress = document.getElementById('progress');
-  const play = document.getElementById('play');
-  const restart = document.getElementById('restart');
-  const labels = [
-    ['Biji','Sebuah biji kecil berada di dalam tanah.'],
-    ['Tunas','Biji mulai berkecambah dan tunas kecil muncul.'],
-    ['Batang','Batang muda tumbuh mencari cahaya matahari.'],
-    ['Daun dan kuncup','Daun tumbuh, lalu kuncup bunga mulai terbentuk.'],
-    ['Bunga mekar','Kelopak membuka dan bunga yang indah pun mekar!']
-  ];
-  let timer = null, current = 0;
-  const petals = [];
-  for (let i=0;i<8;i++) {
-    const p=document.createElement('div');
-    p.className='petal';
-    p.style.transform=`rotate(${i*45}deg) translateY(-1px)`;
-    flower.appendChild(p); petals.push(p);
+const $=s=>document.querySelector(s);
+const fmtIDR=n=>'Rp'+Math.max(0,n).toLocaleString('id-ID');
+const pad=n=>String(n).padStart(2,'0');
+let endTimestamp=null;
+
+function save(){
+  const data={startDate:$('#startDate').value,startTime:$('#startTime').value,vipHours:$('#vipHours').value,capital:$('#capital').value,gameHours:$('#gameHours').value};
+  localStorage.setItem('vipMabarData',JSON.stringify(data));
+}
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem('vipMabarData')||'{}');
+    ['startDate','startTime','vipHours','capital','gameHours'].forEach(k=>{if(d[k]!=null) $('#'+k).value=d[k]});
+  }catch(e){}
+}
+function setDefaultDate(){
+  if(!$('#startDate').value){
+    const d=new Date(); const y=d.getFullYear(),m=pad(d.getMonth()+1),day=pad(d.getDate());
+    $('#startDate').value=`${y}-${m}-${day}`;
   }
-  const grass = document.getElementById('grass');
-  for(let i=0;i<34;i++){
-    const g=document.createElement('i');
-    g.style.left=(i/34*100)+'%';
-    g.style.height=(7+(i*7%15))+'px';
-    g.style.transform=`rotate(${i%2?'-':' '}${15+(i*11%30)}deg)`;
-    grass.appendChild(g);
+  if(!$('#startTime').value){
+    const d=new Date(); $('#startTime').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`;
   }
-  function render(n) {
-    current=n;
-    stage.textContent=`Tahap ${n+1} dari 5 · ${labels[n][0]}`;
-    caption.textContent=labels[n][1];
-    progress.style.width=(n/4*100)+'%';
-    seed.style.opacity=n===0?'1':'.18';
-    plant.style.height=['0px','35px','105px','150px','150px'][n];
-    leaf1.style.width=n>=3?'48px':n>=2?'24px':'0px';
-    leaf1.style.height=n>=3?'27px':n>=2?'14px':'0px';
-    leaf2.style.width=n>=3?'43px':n>=2?'21px':'0px';
-    leaf2.style.height=n>=3?'25px':n>=2?'13px':'0px';
-    bud.style.bottom=['calc(31% + 0px)','calc(31% + 35px)','calc(31% + 105px)','calc(31% + 150px)','calc(31% + 150px)'][n];
-    bud.style.width=n===3?'20px':'0px';
-    bud.style.height=n===3?'28px':'0px';
-    bud.style.background='#e74d91';
-    bud.style.borderRadius='60% 60% 45% 45%';
-    flower.style.bottom=['calc(31% + 0px)','calc(31% + 35px)','calc(31% + 105px)','calc(31% + 150px)','calc(31% + 150px)'][n];
-    const size=n===4?34:0;
-    petals.forEach((p,i)=>{
-      p.style.width=size+'px'; p.style.height=(size*1.22)+'px';
-      p.style.left=(-size/2)+'px'; p.style.top=(-size*0.85)+'px';
-      p.style.transform=`rotate(${i*45}deg) translateY(${n===4?-2:0}px)`;
-      p.style.transition='all 1s ease';
-    });
-    center.style.width=n===4?'20px':'0px';
-    center.style.height=n===4?'20px':'0px';
-    center.style.left='0'; center.style.top='0';
-    center.style.boxShadow=n===4?'0 0 0 5px #ffeb8a55':'none';
-    play.textContent=n===4?'↻ Putar Lagi':'▶ Mulai Animasi';
-  }
-  function stop(){ if(timer){clearInterval(timer);timer=null;} }
-  function start(){
-    if(current===4) render(0);
-    stop(); play.textContent='⏸ Animasi Berjalan';
-    timer=setInterval(()=>{
-      if(current>=4){stop();play.textContent='↻ Putar Lagi';return;}
-      render(current+1);
-      if(current===4){stop();play.textContent='↻ Putar Lagi';}
-    },1800);
-  }
-  play.addEventListener('click',()=>{
-    if(timer){stop();play.textContent='▶ Lanjutkan';}
-    else start();
-  });
-  restart.addEventListener('click',()=>{stop();render(0);play.textContent='▶ Mulai Animasi';});
-  render(0);
+}
+function calculateTime(){
+  const date=$('#startDate').value,time=$('#startTime').value,h=Number($('#vipHours').value);
+  if(!date||!time||!h||h<0){alert('Lengkapi tanggal, jam, dan durasi VIP dengan angka yang valid.');return}
+  const start=new Date(`${date}T${time}:00`);
+  if(Number.isNaN(start.getTime())) return;
+  endTimestamp=start.getTime()+h*3600000;
+  const end=new Date(endTimestamp);
+  $('#endDate').textContent=end.toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+  $('#endTime').textContent=end.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' WIB';
+  $('#totalDuration').textContent=h+' jam';
+  updateCountdown();
+  save();
+}
+function updateCountdown(){
+  if(!endTimestamp)return;
+  let diff=endTimestamp-Date.now();
+  const status=$('#status'),text=$('#statusText');
+  status.className='status '+(diff<=0?'expired':diff<15*60000?'warning':'active');
+  status.querySelector('span').textContent=diff<=0?'HABIS':diff<15*60000?'HAMPIR HABIS':'AKTIF';
+  text.textContent=diff<=0?'VIP telah habis':diff<15*60000?'Kurang dari 15 menit':'VIP masih tersedia';
+  if(diff<=0){$('#countdown').textContent='00:00:00';return}
+  const s=Math.floor(diff/1000),d=Math.floor(s/86400),hh=Math.floor(s%86400/3600),mm=Math.floor(s%3600/60),ss=s%60;
+  $('#countdown').textContent=(d?d+'h ':'')+pad(hh)+':'+pad(mm)+':'+pad(ss);
+}
+function calculateGame(){
+  let capital=Number($('#capital').value), hours=Number($('#gameHours').value);
+  if((!capital&&!hours)||capital<0||hours<0){alert('Masukkan modal atau durasi VIP yang valid.');return}
+  if(!hours && capital) hours=capital/10000;
+  if(!capital && hours) capital=hours*10000;
+  const games=Math.floor((hours*10000)/5000);
+  const used=games*5000, vipCost=hours*10000;
+  $('#gameResult').innerHTML=games+' <span>GAME</span>';
+  $('#gameCost').textContent=fmtIDR(vipCost);
+  $('#gameDuration').textContent=hours.toLocaleString('id-ID',{maximumFractionDigits:2})+' jam';
+  $('#remaining').textContent=fmtIDR(Math.max(0,capital-used));
+  save();
+}
+function copyText(text){
+  navigator.clipboard?.writeText(text).then(()=>alert('Hasil berhasil disalin.')).catch(()=>alert(text));
+}
+document.querySelectorAll('.nav button').forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  const page=btn.dataset.page; $('#'+page+'Page').classList.add('active');
+  $('#pageTitle').textContent=page==='time'?'Kalkulator Waktu VIP':'Kalkulator Game VIP';
+  $('#pageSub').textContent=page==='time'?'Hitung masa aktif VIP dan pantau countdown secara real-time.':'Hitung jumlah game berdasarkan durasi atau modal VIP.';
+  $('#sidebar').classList.remove('open');
+});
+$('#toggle').onclick=()=>$('#sidebar').classList.toggle('open');
+$('#calcTime').onclick=calculateTime;
+$('#resetTime').onclick=()=>{['startDate','startTime','vipHours'].forEach(k=>$('#'+k).value='');endTimestamp=null;$('#countdown').textContent='--:--:--';['endDate','endTime','totalDuration'].forEach(k=>$('#'+k).textContent='—');$('#statusText').textContent='Belum dihitung';localStorage.removeItem('vipMabarData')};
+$('#calcGame').onclick=calculateGame;
+$('#resetGame').onclick=()=>{['capital','gameHours'].forEach(k=>$('#'+k).value='');['gameCost','remaining'].forEach(k=>$('#'+k).textContent='Rp0');$('#gameDuration').textContent='0 jam';$('#gameResult').innerHTML='0 <span>GAME</span>';save()};
+$('#copyTime').onclick=()=>copyText(`KALKULATOR VIP MABAR\nVIP berakhir: ${$('#endDate').textContent} ${$('#endTime').textContent}\nDurasi: ${$('#totalDuration').textContent}\nStatus: ${$('#statusText').textContent}\nSisa: ${$('#countdown').textContent}`);
+$('#copyGame').onclick=()=>copyText(`KALKULATOR VIP MABAR\nBiaya VIP: ${$('#gameCost').textContent}\nDurasi: ${$('#gameDuration').textContent}\nGame: ${$('#gameResult').textContent.trim()}\nSisa saldo: ${$('#remaining').textContent}`);
+['startDate','startTime','vipHours','capital','gameHours'].forEach(k=>$('#'+k).addEventListener('input',save));
+setInterval(()=>{$('#nowClock').textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit'})+' WIB';updateCountdown()},1000);
+load();setDefaultDate();if($('#startDate').value&&$('#startTime').value&&$('#vipHours').value)calculateTime();if($('#capital').value||$('#gameHours').value)calculateGame();
 </script>
 </body>
 </html>
